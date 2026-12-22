@@ -265,7 +265,7 @@ Modifier `CATEGORIES` ou `IMPORTANCE` dans `dsl.py` : `validate.py` lit ces mêm
 
 ## Lot 2 : `ats_scorer`
 
-Un outil en ligne de commande qui lit un CV (PDF ou DOCX) avec son propre lecteur (règles simples, pas d'IA), puis produit un score sur 100, la liste des problèmes de mise en page et des conseils. Tout se passe en local : aucun CV n'est envoyé à l'extérieur.
+Un outil en ligne de commande qui lit un CV (PDF ou DOCX) avec son propre lecteur (règles simples, pas d'IA), puis produit un score sur 100, la liste des problèmes de mise en page et des conseils. Le package ne fait aucun appel réseau : aucun CV n'est envoyé à l'extérieur. Seuls les connecteurs de `parser_connectors/`, lancés à la main, envoient un CV à l'API d'un éditeur (voir « Les connecteurs » plus bas).
 
 ### Une estimation, pas une simulation des parseurs
 

@@ -4,7 +4,7 @@ Découvrez si votre CV sera correctement lu par les modèles de parsing des diff
 
 ats-cv-diagnostic, un programme informatique qui diagnostique un CV (PDF ou DOCX) : il estime dans quelle mesure les logiciels de recrutement (les **ATS** : Workday, Taleo, Greenhouse…) sauront le lire, signale les problèmes de mise en page et donne un conseil pour chacun.
 
-L'analyse se fait **entièrement sur votre machine** : aucun CV n'est envoyé à l'extérieur.
+Le diagnostic se fait **entièrement sur votre machine** : les commandes de l'outil (`scan`, `read-response`, `detect-ats`) n'envoient aucun CV à l'extérieur. Seule exception, facultative : le script `parser_connectors/textkernel_parse.py` envoie le CV que vous lui donnez au parseur Textkernel, uniquement quand vous le lancez vous-même (voir [Comparer avec un vrai parseur](#comparer-avec-un-vrai-parseur-facultatif)).
 
 > Le score est une **estimation**, pas le résultat réel d'un parseur : voir [Ce que l'outil fait (et ne fait pas)](#ce-que-loutil-fait-et-ne-fait-pas).
 
