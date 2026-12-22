@@ -1,0 +1,6 @@
+*.venv
+credentials.md
+__pycache__/
+*.pyc
+live_responses/
+.claude/settings.local.json
