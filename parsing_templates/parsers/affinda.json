@@ -1,0 +1,914 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "parsing_templates/parsers/affinda.json",
+  "title": "Affinda NextGen Resume Parser — data",
+  "description": "Output of the Affinda NextGen resume parser (response.data).",
+  "x-meta": {
+    "vendor": "Affinda",
+    "api_version": "NextGen Resume Parser — response schemaVersion 1.0 (API v3)",
+    "doc_urls": [
+      "https://resume-parser.affinda.com/docs/response-schema",
+      "https://docs.affinda.com/resumes/data-extracted"
+    ],
+    "consulted_on": "2026-12-16",
+    "completeness": "partial",
+    "known_ats": [],
+    "notes": "Describes response.data of the NextGen parser. No typed schema is published for it: types are inferred from the documented sample. Fields not found are omitted; empty arrays are always present. Several fields are listed without a documented shape (marked in their description). The legacy parser (API v2) used other key names (e.g. name.first, phoneNumberDetails)."
+  },
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "person": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "given": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-category": "contact",
+                  "x-importance": "essential"
+                },
+                "family": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-category": "contact",
+                  "x-importance": "essential"
+                },
+                "middle": {
+                  "x-category": "contact",
+                  "x-importance": "secondary",
+                  "description": "Listed without type"
+                },
+                "title": {
+                  "x-category": "contact",
+                  "x-importance": "secondary",
+                  "description": "Listed without type"
+                },
+                "suffix": {
+                  "x-category": "contact",
+                  "x-importance": "secondary",
+                  "description": "Listed without type"
+                },
+                "preferred": {
+                  "x-category": "contact",
+                  "x-importance": "secondary",
+                  "description": "Listed without type"
+                },
+                "postNominals": {
+                  "x-category": "contact",
+                  "x-importance": "secondary",
+                  "description": "Listed without type"
+                }
+              }
+            },
+            "dateOfBirth": {
+              "x-category": "other",
+              "x-importance": "secondary",
+              "description": "Listed without type"
+            },
+            "nationalities": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "x-category": "other",
+                "x-importance": "secondary",
+                "description": "Item shape not documented"
+              }
+            },
+            "location": {
+              "x-category": "contact",
+              "x-importance": "useful",
+              "description": "Structured location; same shape as person.location (not detailed)"
+            }
+          }
+        },
+        "contact": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "emails": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "contact",
+                "x-importance": "essential"
+              }
+            },
+            "phoneNumbers": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "callingCode": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  },
+                  "countryCode": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  },
+                  "formatted": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  },
+                  "nationalNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  },
+                  "raw": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "essential",
+                    "description": "As written in the CV"
+                  }
+                }
+              }
+            },
+            "websites": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary",
+                    "description": "e.g. linkedin"
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "contact",
+                    "x-importance": "secondary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "summary",
+          "x-importance": "useful"
+        },
+        "objective": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "summary",
+          "x-importance": "useful"
+        },
+        "workExperience": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "dateRange": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "durationMonths": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "x-category": "experience",
+                    "x-importance": "secondary"
+                  },
+                  "start": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "experience",
+                        "x-importance": "essential",
+                        "description": "ISO date"
+                      },
+                      "precision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "metadata",
+                        "x-importance": "secondary",
+                        "description": "year, month or day"
+                      }
+                    }
+                  },
+                  "end": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "experience",
+                        "x-importance": "essential",
+                        "description": "ISO date"
+                      },
+                      "precision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "metadata",
+                        "x-importance": "secondary",
+                        "description": "year, month or day"
+                      },
+                      "current": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ],
+                        "x-category": "experience",
+                        "x-importance": "essential",
+                        "description": "True for 'present'; then date is absent"
+                      }
+                    }
+                  }
+                }
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "experience",
+                "x-importance": "useful"
+              },
+              "employmentType": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "experience",
+                "x-importance": "secondary",
+                "description": "e.g. full_time"
+              },
+              "jobTitle": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "experience",
+                "x-importance": "essential"
+              },
+              "location": {
+                "x-category": "experience",
+                "x-importance": "secondary",
+                "description": "Structured location; same shape as person.location (not detailed)"
+              },
+              "occupation": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "managementLevel": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "experience",
+                    "x-importance": "secondary"
+                  },
+                  "normalizedTitle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "experience",
+                    "x-importance": "secondary"
+                  }
+                }
+              },
+              "organization": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "experience",
+                "x-importance": "essential"
+              }
+            }
+          }
+        },
+        "education": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "dateRange": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "durationMonths": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "x-category": "education",
+                    "x-importance": "secondary"
+                  },
+                  "start": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "education",
+                        "x-importance": "useful",
+                        "description": "ISO date"
+                      },
+                      "precision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "metadata",
+                        "x-importance": "secondary",
+                        "description": "year, month or day"
+                      }
+                    }
+                  },
+                  "end": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "date": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "education",
+                        "x-importance": "useful",
+                        "description": "ISO date"
+                      },
+                      "precision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "x-category": "metadata",
+                        "x-importance": "secondary",
+                        "description": "year, month or day"
+                      },
+                      "current": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ],
+                        "x-category": "education",
+                        "x-importance": "useful",
+                        "description": "True for 'present'; then date is absent"
+                      }
+                    }
+                  }
+                }
+              },
+              "fieldsOfStudy": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-category": "education",
+                  "x-importance": "useful"
+                }
+              },
+              "grade": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "metric": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "education",
+                    "x-importance": "secondary"
+                  }
+                },
+                "description": "Other grade keys not documented"
+              },
+              "institution": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "education",
+                "x-importance": "useful"
+              },
+              "level": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "education",
+                "x-importance": "secondary",
+                "description": "e.g. bachelor"
+              },
+              "minors": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "x-category": "education",
+                  "x-importance": "secondary",
+                  "description": "Item shape not documented"
+                }
+              },
+              "qualification": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "education",
+                "x-importance": "essential"
+              },
+              "location": {
+                "x-category": "education",
+                "x-importance": "secondary",
+                "description": "Structured location; same shape as person.location (not detailed)"
+              }
+            }
+          }
+        },
+        "certifications": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "date": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "certifications",
+                    "x-importance": "secondary",
+                    "description": "ISO date"
+                  },
+                  "precision": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "metadata",
+                    "x-importance": "secondary",
+                    "description": "year, month or day"
+                  }
+                }
+              },
+              "issuer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "certifications",
+                "x-importance": "secondary"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "certifications",
+                "x-importance": "useful"
+              }
+            }
+          }
+        },
+        "skills": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "skills",
+                "x-importance": "essential"
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "skills",
+                "x-importance": "secondary",
+                "description": "As written in the CV"
+              },
+              "sources": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "section": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "x-category": "metadata",
+                      "x-importance": "secondary"
+                    }
+                  }
+                }
+              },
+              "taxonomy": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "affindaId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "skills",
+                    "x-importance": "secondary"
+                  },
+                  "isLanguage": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "x-category": "skills",
+                    "x-importance": "secondary"
+                  },
+                  "isSoftware": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "x-category": "skills",
+                    "x-importance": "secondary"
+                  },
+                  "type": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-category": "skills",
+                    "x-importance": "secondary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "languages": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "languages",
+                "x-importance": "useful"
+              }
+            }
+          }
+        },
+        "achievements": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        },
+        "associations": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        },
+        "interests": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        },
+        "employmentMetrics": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "totalExperienceMonths": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            },
+            "averageTenureMonths": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            },
+            "longestTenureMonths": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            },
+            "currentRoleTenureMonths": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            },
+            "gaps": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "x-category": "experience",
+                "x-importance": "secondary",
+                "description": "Item shape not documented"
+              }
+            }
+          },
+          "description": "Values computed by the parser"
+        },
+        "headshot": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary",
+          "description": "Base64, only when a photo is found"
+        },
+        "rawText": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary"
+        },
+        "redactedText": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary"
+        },
+        "projects": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "Item shape not documented"
+          }
+        },
+        "publications": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "Item shape not documented"
+          }
+        },
+        "patents": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "Item shape not documented"
+          }
+        },
+        "referees": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "Item shape not documented"
+          }
+        },
+        "availability": {
+          "x-category": "other",
+          "x-importance": "secondary",
+          "description": "Stated preference; shape not documented"
+        },
+        "workAuthorization": {
+          "x-category": "other",
+          "x-importance": "secondary",
+          "description": "Stated preference; shape not documented"
+        },
+        "willingToRelocate": {
+          "x-category": "other",
+          "x-importance": "secondary",
+          "description": "Stated preference; shape not documented"
+        },
+        "expectedSalary": {
+          "x-category": "other",
+          "x-importance": "secondary",
+          "description": "Stated preference; shape not documented"
+        },
+        "preferredWorkLocations": {
+          "x-category": "other",
+          "x-importance": "secondary",
+          "description": "Stated preference; shape not documented"
+        }
+      }
+    }
+  }
+}

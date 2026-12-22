@@ -1,0 +1,869 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "parsing_templates/standards/json_resume.json",
+  "title": "JSON Resume",
+  "description": "Open JSON Resume schema, annotated with x-category and x-importance.",
+  "x-meta": {
+    "vendor": "JSON Resume (open community standard)",
+    "api_version": "resume-schema, master branch",
+    "doc_urls": [
+      "https://jsonresume.org/schema",
+      "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json"
+    ],
+    "consulted_on": "2026-12-16",
+    "completeness": "complete",
+    "known_ats": [],
+    "notes": "Exchange format, not a parser. Dates are ISO 8601 strings where month and day are optional."
+  },
+  "type": "object",
+  "properties": {
+    "basics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "contact",
+          "x-importance": "essential"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "experience",
+          "x-importance": "useful",
+          "description": "Current title, e.g. Web Developer"
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "contact",
+          "x-importance": "secondary"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "contact",
+          "x-importance": "essential"
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "contact",
+          "x-importance": "essential"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "contact",
+          "x-importance": "secondary"
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "summary",
+          "x-importance": "useful"
+        },
+        "location": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "contact",
+              "x-importance": "useful"
+            },
+            "postalCode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "contact",
+              "x-importance": "useful"
+            },
+            "city": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "contact",
+              "x-importance": "useful"
+            },
+            "countryCode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "contact",
+              "x-importance": "useful"
+            },
+            "region": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "contact",
+              "x-importance": "useful"
+            }
+          }
+        },
+        "profiles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "network": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "contact",
+                "x-importance": "secondary"
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "contact",
+                "x-importance": "secondary"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "x-category": "contact",
+                "x-importance": "secondary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "work": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "essential",
+            "description": "Employer"
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary",
+            "description": "Description of the employer"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "essential"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "useful"
+          },
+          "highlights": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            }
+          },
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "essential",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "essential",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          }
+        }
+      }
+    },
+    "volunteer": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "organization": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "position": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary"
+          },
+          "highlights": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "experience",
+              "x-importance": "secondary"
+            }
+          },
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "experience",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          }
+        }
+      }
+    },
+    "education": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "useful"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "secondary"
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "useful",
+            "description": "Field of study"
+          },
+          "studyType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "essential",
+            "description": "Degree, e.g. Bachelor"
+          },
+          "score": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "secondary"
+          },
+          "courses": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "education",
+              "x-importance": "secondary"
+            }
+          },
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "useful",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "education",
+            "x-importance": "useful",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          }
+        }
+      }
+    },
+    "awards": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "awarder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        }
+      }
+    },
+    "certificates": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "certifications",
+            "x-importance": "useful"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "certifications",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "certifications",
+            "x-importance": "secondary"
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "certifications",
+            "x-importance": "secondary"
+          }
+        }
+      }
+    },
+    "publications": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "publisher": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "releaseDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "skills",
+            "x-importance": "essential"
+          },
+          "level": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "skills",
+            "x-importance": "secondary"
+          },
+          "keywords": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "skills",
+              "x-importance": "secondary"
+            }
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "languages",
+            "x-importance": "useful"
+          },
+          "fluency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "languages",
+            "x-importance": "secondary"
+          }
+        }
+      }
+    },
+    "interests": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "keywords": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "other",
+              "x-importance": "secondary"
+            }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "highlights": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "other",
+              "x-importance": "secondary"
+            }
+          },
+          "keywords": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "other",
+              "x-importance": "secondary"
+            }
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "roles": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-category": "other",
+              "x-importance": "secondary"
+            }
+          },
+          "entity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary"
+          },
+          "startDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          },
+          "endDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-category": "other",
+            "x-importance": "secondary",
+            "description": "ISO 8601, e.g. 2014-06-29, 2014-06 or 2014"
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "canonical": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary"
+        },
+        "lastModified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-category": "metadata",
+          "x-importance": "secondary"
+        }
+      }
+    }
+  }
+}
