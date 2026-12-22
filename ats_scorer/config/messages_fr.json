@@ -1,0 +1,136 @@
+{
+  "checks": {
+    "no_text_layer": {
+      "message": "Le document ne contient presque pas de texte lisible ({chars} caractères extraits, {images} image(s)) : c'est probablement un scan ou une image.",
+      "advice": "Exportez le CV directement depuis votre traitement de texte (Word, Google Docs…) en PDF ou DOCX, au lieu de le scanner ou de l'enregistrer en image."
+    },
+    "multi_column": {
+      "message": "La mise en page utilise {columns} colonnes.",
+      "advice": "Passez sur une seule colonne : beaucoup d'ATS lisent de gauche à droite sur toute la largeur et mélangent alors les colonnes."
+    },
+    "contact_in_header_footer": {
+      "message": "Des coordonnées ({items}) sont placées hors du corps du document : {regions}.",
+      "advice": "Déplacez nom, e-mail et téléphone dans le corps du document, en haut de la première page : de nombreux ATS ignorent les en-têtes et pieds de page."
+    },
+    "tables_and_text_boxes": {
+      "message": "Le document contient {tables} tableau(x) et {text_boxes} zone(s) de texte.",
+      "advice": "Remplacez tableaux et zones de texte par des paragraphes simples : leur contenu est souvent lu dans le désordre, voire ignoré."
+    },
+    "unknown_section_titles": {
+      "message": "Titres de section non reconnus : {titles}. Sections attendues absentes : {missing}.",
+      "advice": "Utilisez des titres standards : Expérience professionnelle, Formation, Compétences, Langues (ou Experience, Education, Skills, Languages)."
+    },
+    "encoding_and_icons": {
+      "message": "{count} caractère(s) risquent d'être mal lus (ex. : {examples}).",
+      "advice": "Évitez les icônes (téléphone, enveloppe…) et les polices décoratives : écrivez « Tél. : » ou « E-mail : » en toutes lettres."
+    },
+    "date_formats": {
+      "message": "{count} formats de date différents : {formats}.",
+      "advice": "Utilisez un format unique et courant, par exemple « 09/2019 – 06/2022 » ou « Sept. 2019 – Juin 2022 », avec « Présent » pour un poste en cours."
+    },
+    "file_properties": {
+      "message": "{pages} page(s), {size_mb} Mo, format {file_type}.",
+      "advice": "Préférez un PDF ou DOCX de moins de 5 Mo et de 1 à 2 pages (3 au maximum)."
+    }
+  },
+  "severity": {
+    "critical": "Critique",
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "low": "Faible"
+  },
+  "fields": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "location": "Adresse / localisation",
+    "website": "Site web / profil",
+    "summary": "Résumé / objectif",
+    "job_title": "Intitulé de poste",
+    "employer": "Employeur",
+    "experience_dates": "Dates d'expérience",
+    "job_description": "Description de poste",
+    "degree": "Diplôme",
+    "school": "Établissement",
+    "education_dates": "Dates de formation",
+    "skills": "Compétences",
+    "languages": "Langues",
+    "certifications": "Certifications"
+  },
+  "report": {
+    "title": "Diagnostic de compatibilité ATS",
+    "file": "Fichier",
+    "global_score": "Score global",
+    "readability": "Lisibilité",
+    "completeness": "Complétude",
+    "capped": "Score plafonné à {cap} à cause d'un problème critique.",
+    "estimate": "Ce diagnostic est une estimation, pas le résultat réel d'un parseur. Les parseurs des éditeurs (Textkernel, Daxtra, RChilli, Affinda) sont des logiciels commerciaux fermés : l'outil ne les contient pas et ne reproduit pas leurs algorithmes. Il lit le CV avec son propre lecteur, repère les pièges de mise en page connus, puis regarde quels champs du format publié par chaque parseur les informations trouvées permettraient de remplir. Seul un envoi du CV au parseur lui-même donne son résultat exact.",
+    "ats": "ATS détecté",
+    "ats_engine_known": "moteur de parsing : {engine} — sa complétude est utilisée pour le score.",
+    "ats_engine_unknown": "moteur de parsing non documenté publiquement — la moyenne de tous les parseurs est utilisée.",
+    "ats_not_found": "Aucun ATS connu pour cette adresse — la moyenne de tous les parseurs est utilisée.",
+    "findings": "Problèmes détectés",
+    "no_findings": "Aucun problème de mise en page détecté.",
+    "advice": "Conseil",
+    "missing_essential": "Champs essentiels non retrouvés",
+    "none_missing": "Tous les champs essentiels ont été retrouvés.",
+    "per_parser": "Complétude estimée par parseur",
+    "parser": "Parseur",
+    "not_documented": "non documenté",
+    "matrix": "Champs que chaque parseur pourrait remplir (estimation)",
+    "field": "Champ",
+    "cv": "Dans le CV",
+    "found": "oui",
+    "missing": "non",
+    "unsupported": "—",
+    "shared_weaknesses": "Faiblesses communes à tous les parseurs",
+    "live": "Comparaison avec les réponses réelles des parseurs",
+    "local": "Estimation locale",
+    "agree": "accord",
+    "disagree": "désaccord",
+    "unrecognized_sections": "Sections non reconnues",
+    "unrecognized_intro": "Le contenu de ces sections risque d'être ignoré par un ATS. Renommez-les avec un titre standard (liste dans le README, section « Titres de section reconnus »).",
+    "none_unrecognized": "Toutes les sections ont été reconnues.",
+    "section_title": "Titre trouvé",
+    "lines_ignored": "Lignes ignorées",
+    "starts_with": "Début du contenu"
+  },
+  "labels": {
+    "none": "aucun",
+    "header": "en-tête",
+    "footer": "pied de page",
+    "text_box": "zone de texte",
+    "experience": "Expérience",
+    "education": "Formation",
+    "skills": "Compétences",
+    "unrecognized": "non reconnu",
+    "yyyy": "AAAA",
+    "mm/yyyy": "MM/AAAA",
+    "mm.yyyy": "MM.AAAA",
+    "yyyy/mm": "AAAA/MM",
+    "dd/mm/yyyy": "JJ/MM/AAAA",
+    "month yyyy": "Mois AAAA"
+  },
+  "response": {
+    "title": "Réponse réelle d'un parseur",
+    "intro": "Valeurs effectivement lues par le parseur dans ce CV (ce n'est pas une estimation).",
+    "file": "Fichier",
+    "parser": "Parseur",
+    "filled": "{filled} / {supported} champs remplis",
+    "field": "Champ",
+    "read_by": "Lu par {parser}",
+    "not_found": "non trouvé",
+    "not_supported": "non prévu",
+    "missing_essential": "Champs essentiels non remplis",
+    "none_missing": "Tous les champs essentiels sont remplis.",
+    "values": "Valeurs lues"
+  },
+  "detect": {
+    "title": "Détection de l'ATS",
+    "url": "Adresse",
+    "found": "ATS détecté : **{ats}**",
+    "engine_known": "Moteur de parsing : **{engine}**.",
+    "engine_unknown": "Le moteur de parsing de cet ATS n'est pas documenté publiquement : le diagnostic utilisera la moyenne de tous les parseurs.",
+    "not_found": "Aucun ATS connu pour cette adresse. Ce peut être un formulaire simple, un site carrière maison ou un ATS absent de la liste : le diagnostic utilisera la moyenne de tous les parseurs."
+  }
+}

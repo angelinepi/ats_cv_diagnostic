@@ -1,0 +1,100 @@
+{
+  "note": "Maps each canonical CV field to the template leaves (paths as produced by parsing_templates.tools.dsl.leaves) that hold it, per parser. A canonical field weighs the highest x-importance of its leaves.",
+  "canonical_fields": [
+    "name", "email", "phone", "location", "website", "summary",
+    "job_title", "employer", "experience_dates", "job_description",
+    "degree", "school", "education_dates",
+    "skills", "languages", "certifications"
+  ],
+  "parsers": {
+    "textkernel": {
+      "template": "parsers/textkernel.json",
+      "response_root": "Value.ResumeData",
+      "fields": {
+        "name": [".ContactInformation.CandidateName.FormattedName", ".ContactInformation.CandidateName.GivenName", ".ContactInformation.CandidateName.FamilyName"],
+        "email": [".ContactInformation.EmailAddresses[]"],
+        "phone": [".ContactInformation.Telephones[].Raw"],
+        "location": [".ContactInformation.Location.Municipality", ".ContactInformation.Location.CountryCode", ".ContactInformation.Location.PostalCode", ".ContactInformation.Location.StreetAddressLines[]", ".ContactInformation.Location.Regions[]"],
+        "website": [".ContactInformation.WebAddresses[].Address"],
+        "summary": [".ProfessionalSummary", ".Objective"],
+        "job_title": [".EmploymentHistory.Positions[].JobTitle.Raw"],
+        "employer": [".EmploymentHistory.Positions[].Employer.Name.Raw"],
+        "experience_dates": [".EmploymentHistory.Positions[].StartDate.Date", ".EmploymentHistory.Positions[].EndDate.Date", ".EmploymentHistory.Positions[].IsCurrent"],
+        "job_description": [".EmploymentHistory.Positions[].Description"],
+        "degree": [".Education.EducationDetails[].Degree.Name.Raw"],
+        "school": [".Education.EducationDetails[].SchoolName.Raw"],
+        "education_dates": [".Education.EducationDetails[].StartDate.Date", ".Education.EducationDetails[].EndDate.Date"],
+        "skills": [".Skills.Raw[].Name"],
+        "languages": [".LanguageCompetencies[].Language"],
+        "certifications": [".Certifications[].Name"]
+      }
+    },
+    "daxtra": {
+      "template": "parsers/daxtra.json",
+      "fields": {
+        "name": [".Resume.StructuredResume.PersonName.FormattedName", ".Resume.StructuredResume.PersonName.GivenName", ".Resume.StructuredResume.PersonName.FamilyName"],
+        "email": [".Resume.StructuredResume.ContactMethod.InternetEmailAddress_main"],
+        "phone": [".Resume.StructuredResume.ContactMethod.Telephone_mobile", ".Resume.StructuredResume.ContactMethod.Telephone_home", ".Resume.StructuredResume.ContactMethod.Telephone_work"],
+        "location": [".Resume.StructuredResume.ContactMethod.PostalAddress_main.Municipality", ".Resume.StructuredResume.ContactMethod.PostalAddress_main.CountryCode", ".Resume.StructuredResume.ContactMethod.PostalAddress_main.Region", ".Resume.StructuredResume.ContactMethod.PostalAddress_main.AddressLine", ".Resume.StructuredResume.ContactMethod.PostalAddress_main.PostalCode"],
+        "website": [".Resume.StructuredResume.ContactMethod.InternetWebAddress[].content"],
+        "summary": [".Resume.StructuredResume.ExecutiveSummary"],
+        "job_title": [".Resume.StructuredResume.EmploymentHistory[].Title[]"],
+        "employer": [".Resume.StructuredResume.EmploymentHistory[].EmployerOrgName"],
+        "experience_dates": [".Resume.StructuredResume.EmploymentHistory[].StartDate", ".Resume.StructuredResume.EmploymentHistory[].EndDate"],
+        "job_description": [".Resume.StructuredResume.EmploymentHistory[].Description"],
+        "degree": [".Resume.StructuredResume.EducationHistory[].Degree.DegreeName"],
+        "school": [".Resume.StructuredResume.EducationHistory[].SchoolName"],
+        "education_dates": [".Resume.StructuredResume.EducationHistory[].StartDate", ".Resume.StructuredResume.EducationHistory[].EndDate"],
+        "skills": [".Resume.StructuredResume.Competency[].skillName"],
+        "languages": [".Resume.StructuredResume.Languages[].LanguageCode"],
+        "certifications": [".Resume.StructuredResume.LicensesAndCertifications[].LicensesOrCertificationName"]
+      }
+    },
+    "rchilli": {
+      "template": "parsers/rchilli.json",
+      "fields": {
+        "name": [".ResumeParserData.Name.FullName", ".ResumeParserData.Name.FirstName", ".ResumeParserData.Name.LastName"],
+        "email": [".ResumeParserData.Email[].EmailAddress"],
+        "phone": [".ResumeParserData.PhoneNumber[].Number"],
+        "location": [".ResumeParserData.Address[].Street", ".ResumeParserData.Address[].City", ".ResumeParserData.Address[].State", ".ResumeParserData.Address[].Country", ".ResumeParserData.Address[].ZipCode", ".ResumeParserData.CurrentLocation[].City"],
+        "website": [".ResumeParserData.WebSite[].Url"],
+        "summary": [".ResumeParserData.Summary", ".ResumeParserData.Objectives"],
+        "job_title": [".ResumeParserData.SegregatedExperience[].JobProfile.Title"],
+        "employer": [".ResumeParserData.SegregatedExperience[].Employer.EmployerName"],
+        "experience_dates": [".ResumeParserData.SegregatedExperience[].StartDate", ".ResumeParserData.SegregatedExperience[].EndDate", ".ResumeParserData.SegregatedExperience[].IsCurrentEmployer"],
+        "job_description": [".ResumeParserData.SegregatedExperience[].JobDescription"],
+        "degree": [".ResumeParserData.SegregatedQualification[].Degree.DegreeName"],
+        "school": [".ResumeParserData.SegregatedQualification[].Institution.Name"],
+        "education_dates": [".ResumeParserData.SegregatedQualification[].StartDate", ".ResumeParserData.SegregatedQualification[].EndDate"],
+        "skills": [".ResumeParserData.SegregatedSkill[].Skill"],
+        "languages": [".ResumeParserData.LanguageKnown[].Language"],
+        "certifications": [".ResumeParserData.SegregatedCertification[].CertificationTitle"]
+      }
+    },
+    "affinda": {
+      "template": "parsers/affinda.json",
+      "fields": {
+        "name": [".data.person.name.given", ".data.person.name.family"],
+        "email": [".data.contact.emails[]"],
+        "phone": [".data.contact.phoneNumbers[].raw"],
+        "location": [".data.person.location"],
+        "website": [".data.contact.websites[].url"],
+        "summary": [".data.summary", ".data.objective"],
+        "job_title": [".data.workExperience[].jobTitle"],
+        "employer": [".data.workExperience[].organization"],
+        "experience_dates": [".data.workExperience[].dateRange.start.date", ".data.workExperience[].dateRange.end.date", ".data.workExperience[].dateRange.end.current"],
+        "job_description": [".data.workExperience[].description"],
+        "degree": [".data.education[].qualification"],
+        "school": [".data.education[].institution"],
+        "education_dates": [".data.education[].dateRange.start.date", ".data.education[].dateRange.end.date"],
+        "skills": [".data.skills[].name"],
+        "languages": [".data.languages[].name"],
+        "certifications": [".data.certifications[].name"]
+      }
+    },
+    "hireability": {
+      "template": "parsers/hireability.json",
+      "fields": {}
+    }
+  }
+}

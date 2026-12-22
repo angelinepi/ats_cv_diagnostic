@@ -1,0 +1,7 @@
+{
+  "degree": ["bachelor", "master", "msc", "bsc", "mba", "phd", "doctorate", "diploma", "degree", "certificate", "a-level", "a levels", "baccalaureat", "bac", "licence", "bts", "dut", "but", "doctorat", "diplome"],
+  "school": ["school", "university", "college", "academy", "institute", "polytechnic", "universite", "ecole", "lycee", "institut", "academie", "iut"],
+  "languages": ["english", "french", "spanish", "german", "italian", "portuguese", "chinese", "japanese", "arabic", "russian", "anglais", "francais", "espagnol", "allemand", "italien", "portugais", "chinois", "japonais", "arabe", "russe"],
+  "present": ["present", "current", "now", "today", "aujourd'hui", "actuel", "en cours", "ce jour"],
+  "months": ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "janv", "fevr", "mars", "avr", "mai", "juin", "juil", "aout", "janvier", "fevrier", "avril", "juillet", "septembre", "octobre", "novembre", "decembre", "january", "february", "march", "april", "june", "july", "august", "september", "october", "november", "december"]
+}

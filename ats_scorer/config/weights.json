@@ -1,0 +1,30 @@
+{
+  "score": {
+    "readability": 0.5,
+    "completeness": 0.5
+  },
+  "importance": {
+    "essential": 3,
+    "useful": 2,
+    "secondary": 1
+  },
+  "severity_penalty": {
+    "critical": 60,
+    "high": 20,
+    "medium": 10,
+    "low": 5
+  },
+  "critical_cap": 10,
+  "thresholds": {
+    "min_text_chars": 200,
+    "max_pages": 3,
+    "max_file_mb": 5,
+    "header_band_ratio": 0.08,
+    "column_min_lines": 4,
+    "column_max_width_ratio": 0.6,
+    "max_date_formats": 2,
+    "max_heading_words": 5,
+    "contact_block_lines": 8,
+    "preview_chars": 60
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "Domain -> ATS is identified from the careers page URL. 'engine' stays null until a public source states which parsing engine the ATS uses.",
+  "entries": [
+    {"ats": "Workday", "domains": ["myworkdayjobs.com", "myworkdaysite.com", "workday.com"], "engine": null, "source": null},
+    {"ats": "Oracle Taleo", "domains": ["taleo.net"], "engine": null, "source": null},
+    {"ats": "SAP SuccessFactors", "domains": ["successfactors.com", "successfactors.eu", "sapsf.com", "sapsf.eu"], "engine": null, "source": null},
+    {"ats": "iCIMS", "domains": ["icims.com"], "engine": null, "source": null},
+    {"ats": "Greenhouse", "domains": ["greenhouse.io"], "engine": null, "source": null},
+    {"ats": "Lever", "domains": ["lever.co"], "engine": null, "source": null},
+    {"ats": "SmartRecruiters", "domains": ["smartrecruiters.com"], "engine": null, "source": null},
+    {"ats": "Teamtailor", "domains": ["teamtailor.com"], "engine": null, "source": null},
+    {"ats": "Welcome to the Jungle", "domains": ["welcometothejungle.com"], "engine": null, "source": null},
+    {"ats": "Recruitee", "domains": ["recruitee.com"], "engine": null, "source": null},
+    {"ats": "Jobvite", "domains": ["jobvite.com"], "engine": null, "source": null},
+    {"ats": "Zoho Recruit", "domains": ["zohorecruit.com", "zohorecruit.eu"], "engine": null, "source": null}
+  ]
+}

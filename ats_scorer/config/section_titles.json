@@ -1,0 +1,11 @@
+{
+  "summary": ["summary", "professional summary", "profile", "about me", "objective", "career objective", "profil", "resume", "a propos", "objectif", "presentation"],
+  "experience": ["experience", "work experience", "professional experience", "employment history", "work history", "career history", "experiences", "experience professionnelle", "experiences professionnelles", "parcours professionnel"],
+  "education": ["education", "academic background", "qualifications", "formation", "formations", "diplomes", "etudes", "parcours academique"],
+  "skills": ["skills", "technical skills", "core competencies", "competencies", "key skills", "competences", "competences techniques", "savoir-faire"],
+  "languages": ["languages", "language skills", "langues", "competences linguistiques"],
+  "certifications": ["certifications", "certificates", "licenses", "licences", "certificats", "habilitations"],
+  "interests": ["interests", "hobbies", "activities", "centres d'interet", "loisirs", "activites"],
+  "projects": ["projects", "projets"],
+  "references": ["references", "referees"]
+}
